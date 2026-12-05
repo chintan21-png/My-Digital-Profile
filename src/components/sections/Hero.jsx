@@ -11,8 +11,8 @@ import {
   LuArrowDown,
 } from 'react-icons/lu';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { SCENE_HUD } from '../../data/sceneConfig';
 import { useIsMobile } from '../../hooks/useIsMobile';
-import { LightLines } from '../ui/light-lines';
 
 const formatLocalTime = () =>
   new Date().toLocaleTimeString([], {
@@ -259,19 +259,17 @@ export const Hero = () => {
       data-testid="hero"
       className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden font-cabinet [contain:layout_paint]"
     >
-      {/* ── LightLines blue gradient background ── */}
-      <LightLines
-        className="z-0"
-        gradientFrom="#2462F6"
-        gradientTo="#5999F8"
-        lineColor="#ffffff"
-        lightColor="#ffffff"
-        linesOpacity={0.18}
-        lightsOpacity={0.9}
-        speedMultiplier={0.65}
+      {/* Readability scrim over the deep teal 3D industrial catwalk */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 70% at 30% 45%, rgba(6, 26, 32, 0.56) 0%, rgba(6, 26, 32, 0.16) 65%, transparent 100%)',
+        }}
       />
 
-      {/* Subtle depth orbs — soft radial gradients (zero Gaussian blur filter overhead) */}
+      {/* Subtle atmospheric glow orbs (zero blur filter overhead) */}
       <div
         ref={orb1Ref}
         className="pointer-events-none absolute z-0 left-[-14%] top-[-18%] size-[56vw] min-w-[380px] min-h-[380px] md:transition-transform md:duration-700 md:ease-out"
@@ -279,7 +277,7 @@ export const Hero = () => {
         style={{
           transform: isMobile ? undefined : 'translate3d(9px, -8px, 0)',
           background:
-            'radial-gradient(circle, rgba(19, 64, 192, 0.34) 0%, rgba(19, 64, 192, 0.14) 44%, transparent 72%)',
+            'radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.08) 44%, transparent 72%)',
         }}
       />
 
@@ -290,7 +288,7 @@ export const Hero = () => {
         style={{
           transform: isMobile ? undefined : 'translate3d(-7px, 6px, 0)',
           background:
-            'radial-gradient(circle, rgba(122, 180, 255, 0.24) 0%, rgba(122, 180, 255, 0.09) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(245, 185, 99, 0.14) 0%, rgba(245, 185, 99, 0.04) 45%, transparent 72%)',
         }}
       />
 
@@ -305,7 +303,7 @@ export const Hero = () => {
           >
             <div style={{ transform: 'rotate(6deg)' }}>
               <div className="animate-float-1">
-                <div className="bg-white/15 backdrop-blur-md flex items-center gap-3 rounded-2xl border border-white/30 px-4 py-3">
+                <div className="bg-[#08242e]/80 flex items-center gap-3 rounded-2xl border border-white/25 px-4 py-3 shadow-sm">
                   <LuAtom className="size-4 shrink-0 text-white" aria-hidden="true" />
                   <div>
                     <p className="whitespace-nowrap font-cabinet text-xs font-bold text-white">React · TS</p>
@@ -324,7 +322,7 @@ export const Hero = () => {
           >
             <div style={{ transform: 'rotate(-5deg)' }}>
               <div className="animate-float-2">
-                <div className="bg-white/15 backdrop-blur-md flex items-center gap-3 rounded-2xl border border-white/30 px-4 py-3">
+                <div className="bg-[#08242e]/80 flex items-center gap-3 rounded-2xl border border-white/25 px-4 py-3 shadow-sm">
                   <LuZap className="size-4 shrink-0 text-white" aria-hidden="true" />
                   <div>
                     <p className="whitespace-nowrap font-cabinet text-xs font-bold text-white">Motion freak</p>
@@ -343,7 +341,7 @@ export const Hero = () => {
           >
             <div style={{ transform: 'rotate(-3deg)' }}>
               <div className="animate-float-2">
-                <div className="bg-white/15 backdrop-blur-md flex items-center gap-3 rounded-2xl border border-white/30 px-4 py-3">
+                <div className="bg-[#08242e]/80 flex items-center gap-3 rounded-2xl border border-white/25 px-4 py-3 shadow-sm">
                   <LuMapPin className="size-4 shrink-0 text-white" aria-hidden="true" />
                   <div>
                     <p className="whitespace-nowrap font-cabinet text-xs font-bold text-white">{locationDisplay}</p>
@@ -362,7 +360,7 @@ export const Hero = () => {
           >
             <div style={{ transform: 'rotate(2deg)' }}>
               <div className="animate-float-1">
-                <div className="bg-white/15 backdrop-blur-md flex items-center gap-3 rounded-2xl border border-white/30 px-4 py-3">
+                <div className="bg-[#08242e]/80 flex items-center gap-3 rounded-2xl border border-white/25 px-4 py-3 shadow-sm">
                   <LuClock className="size-4 shrink-0 text-white" aria-hidden="true" />
                   <div>
                     <p className="whitespace-nowrap font-cabinet text-xs font-bold text-white">
@@ -380,9 +378,12 @@ export const Hero = () => {
       {/* ── Main Content ── */}
       <div className="relative z-10 flex min-h-[calc(100vh-4rem)] w-full max-w-7xl flex-col justify-center items-center md:items-start text-center md:text-left mx-auto px-4 sm:px-6 lg:px-8 pt-26 sm:pt-28 md:pt-32 pb-14 sm:pb-16 gap-7 sm:gap-8">
 
-        {/* Availability Badge */}
-        <div className="flex items-center justify-center md:justify-start w-full">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/15 md:bg-white/10 px-4 py-2 shadow-sm md:backdrop-blur-sm">
+        {/* Availability Badge + Cinematic Monogram */}
+        <div className="flex items-center justify-center md:justify-start gap-3 w-full">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-[#071f27]/85 px-3 py-2 font-mono text-xs font-bold tracking-[0.16em] text-cyan-200">
+            {SCENE_HUD.brandMonogram}
+          </span>
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#071f27]/70 px-4 py-2 shadow-sm">
             <span className="relative flex h-2.5 w-2.5 items-center justify-center">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
@@ -469,7 +470,7 @@ export const Hero = () => {
                 data-testid="hero-view-work"
                 href="#work"
                 onClick={handleScrollToWork}
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-white px-8 py-4 font-cabinet text-xs font-bold uppercase tracking-[0.16em] text-[#2462F6] shadow-md transition-all duration-300 hover:bg-white/90 w-full max-w-xs sm:w-auto text-center cursor-pointer"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-white px-8 py-4 font-cabinet text-xs font-bold uppercase tracking-[0.16em] text-[#08242c] shadow-md transition-all duration-300 hover:bg-cyan-200 w-full max-w-xs sm:w-auto text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 <span>View my work</span>
                 <LuAsterisk
@@ -485,7 +486,7 @@ export const Hero = () => {
                 download="Chintan_Nakum_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/40 bg-white/15 md:bg-white/10 px-8 py-4 font-cabinet text-xs font-bold uppercase tracking-[0.16em] text-white md:backdrop-blur-sm transition-all duration-300 hover:bg-white/20 hover:border-white/60 w-full max-w-xs sm:w-auto text-center"
+                className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/40 bg-[#071f27]/70 px-8 py-4 font-cabinet text-xs font-bold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-white/20 hover:border-white/60 w-full max-w-xs sm:w-auto text-center"
               >
                 <span>Download CV</span>
                 <LuArrowDown

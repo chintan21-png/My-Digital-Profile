@@ -2,13 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { RiCodeSSlashLine } from 'react-icons/ri';
 import { NAV_BRAND } from '../../data/navigation';
-import profileImg from '../../assets/wmremove-transformed.png';
 
 /**
  * High-End Launch Loader / Preloader Component
  *
- * Ensures the portfolio only reveals after DOM readiness, web fonts,
- * and critical assets are fully loaded, with a smooth cinematic reveal.
+ * Ensures the portfolio reveals rapidly once DOM & fonts settle,
+ * without blocking first meaningful paint on below-the-fold images.
  */
 export const Loader = ({ onFinish }) => {
   const [progress, setProgress] = useState(0);
@@ -23,25 +22,23 @@ export const Loader = ({ onFinish }) => {
     progress < 25
       ? 'INITIALIZING ENVIRONMENT'
       : progress < 50
-      ? 'LOADING ASSETS & TYPOGRAPHY'
-      : progress < 75
-      ? 'CONFIGURING UI COMPONENTS'
-      : progress < 99
-      ? 'FINALIZING PORTFOLIO'
-      : 'PORTFOLIO READY';
+        ? 'LOADING ASSETS & TYPOGRAPHY'
+        : progress < 75
+          ? 'CONFIGURING 3D VIEWPORT'
+          : progress < 99
+            ? 'FINALIZING PORTFOLIO'
+            : 'PORTFOLIO READY';
 
   // Loading synchronization & progress progression
   useEffect(() => {
     let isMounted = true;
     let windowLoaded = document.readyState === 'complete';
     let fontsLoaded = false;
-    let imagesLoaded = false;
     const startTime = Date.now();
-    const MIN_LOAD_TIME = 1300; // Minimum aesthetic display time in ms
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    const MIN_LOAD_TIME = reduced ? 80 : 280; // Fast launch so first meaningful paint is never blocked
 
-    // Lock body and lenis scrolling while loader is active
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
+    // Pause Lenis while loader animates without mutating html overflow (preserves scroll restoration!)
     if (window.__lenis) {
       window.__lenis.stop();
     }
@@ -67,20 +64,9 @@ export const Loader = ({ onFinish }) => {
       fontsLoaded = true;
     }
 
-    // 3. Preload critical images & lazy components in background
-    const img = new Image();
-    img.src = profileImg;
-    img.onload = () => {
-      imagesLoaded = true;
-    };
-    img.onerror = () => {
-      imagesLoaded = true;
-    };
-
-    // Preload top components
-    import('../sections/Hero').catch(() => {});
-    import('../sections/Work').catch(() => {});
-    import('../sections/About').catch(() => {});
+    // 3. Preload below-the-fold sections in background
+    import('../sections/Work').catch(() => { });
+    import('../sections/About').catch(() => { });
 
     // Progress counter animation loop
     let currentProgress = 0;
@@ -88,7 +74,7 @@ export const Loader = ({ onFinish }) => {
       if (!isMounted) return;
 
       const elapsed = Date.now() - startTime;
-      const allResourcesLoaded = windowLoaded && fontsLoaded && imagesLoaded;
+      const allResourcesLoaded = windowLoaded && fontsLoaded;
       const minTimePassed = elapsed >= MIN_LOAD_TIME;
 
       if (allResourcesLoaded && minTimePassed) {
@@ -124,8 +110,7 @@ export const Loader = ({ onFinish }) => {
     const safetyTimeout = setTimeout(() => {
       windowLoaded = true;
       fontsLoaded = true;
-      imagesLoaded = true;
-    }, 4500);
+    }, 2800);
 
     return () => {
       isMounted = false;
@@ -144,9 +129,11 @@ export const Loader = ({ onFinish }) => {
         const tl = gsap.timeline({
           defaults: { ease: 'power4.inOut' },
           onComplete: () => {
-            // Restore smooth scrolling and refresh triggers
-            document.body.style.overflow = '';
-            document.documentElement.style.overflow = '';
+            try {
+              sessionStorage.setItem('cn_intro_seen', '1');
+            } catch {
+              // Ignore storage quota errors
+            }
             if (window.__lenis) {
               window.__lenis.start();
               window.__lenis.resize();
@@ -160,9 +147,9 @@ export const Loader = ({ onFinish }) => {
 
         // 1. Subtle content fade up
         tl.to(contentRef.current, {
-          y: -25,
+          y: -20,
           opacity: 0,
-          duration: 0.45,
+          duration: 0.3,
           ease: 'power2.in',
         });
 
@@ -171,15 +158,15 @@ export const Loader = ({ onFinish }) => {
           containerRef.current,
           {
             yPercent: -100,
-            duration: 0.85,
+            duration: 0.55,
             ease: 'power4.inOut',
           },
-          '-=0.15'
+          '-=0.12'
         );
       }, containerRef);
 
       return () => ctx.revert();
-    }, 320);
+    }, 150);
 
     return () => clearTimeout(timer);
   }, [isReadyToExit, onFinish]);
@@ -189,10 +176,10 @@ export const Loader = ({ onFinish }) => {
       ref={containerRef}
       aria-label="Loading portfolio"
       aria-live="polite"
-      className="fixed inset-0 z-[99999] flex flex-col justify-between bg-[#0B0C12] text-white select-none overflow-hidden"
+      className="fixed inset-0 z-[99999] flex flex-col justify-between bg-[#071b22] text-white select-none overflow-hidden"
       style={{
         backgroundImage:
-          'radial-gradient(circle at 50% 50%, rgba(59, 91, 255, 0.08) 0%, rgba(11, 12, 18, 0.95) 70%, #0B0C12 100%)',
+          'radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1) 0%, rgba(7, 27, 34, 0.96) 70%, #051419 100%)',
       }}
     >
       {/* Background Tech Grid Pattern */}
@@ -209,7 +196,7 @@ export const Loader = ({ onFinish }) => {
       {/* Top Header Bar */}
       <div className="relative z-10 flex items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-[#3B5BFF] shadow-inner">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-[#38bdf8] shadow-inner">
             <RiCodeSSlashLine className="h-5 w-5" />
           </div>
           <div className="flex flex-col">
@@ -240,26 +227,25 @@ export const Loader = ({ onFinish }) => {
         className="relative z-10 flex flex-col items-center justify-center text-center px-4 my-auto"
       >
         {/* Monogram Badge */}
-        <div className="relative mb-6 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/[0.04] border border-white/10 shadow-[0_0_30px_rgba(59,91,255,0.15)]">
-          <span className="font-syncopate text-lg sm:text-xl font-bold tracking-widest text-[#3B5BFF]">
+        <div className="relative mb-6 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/[0.04] border border-white/10 shadow-[0_0_30px_rgba(56,189,248,0.18)]">
+          <span className="font-syncopate text-lg sm:text-xl font-bold tracking-widest text-[#38bdf8]">
             {NAV_BRAND?.monogram || 'CN'}
           </span>
-          {/* Subtle spinning accent border */}
-          <div className="absolute inset-0 rounded-2xl border border-[#3B5BFF]/30 animate-pulse" />
+          <div className="absolute inset-0 rounded-2xl border border-[#38bdf8]/30 animate-pulse" />
         </div>
 
         {/* Digital Percentage Display */}
-        <div className="flex items-baseline justify-center font-syncopate text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tight text-white drop-shadow-[0_0_35px_rgba(59,91,255,0.35)]">
+        <div className="flex items-baseline justify-center font-syncopate text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tight text-white drop-shadow-[0_0_35px_rgba(56,189,248,0.3)]">
           <span>{String(progress).padStart(2, '0')}</span>
-          <span className="text-3xl sm:text-4xl md:text-5xl font-light text-[#3B5BFF] ml-1 sm:ml-2">
+          <span className="text-3xl sm:text-4xl md:text-5xl font-light text-[#38bdf8] ml-1 sm:ml-2">
             %
           </span>
         </div>
 
         {/* Dynamic Status Progress Message */}
         <div className="mt-5 flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-1.5 backdrop-blur-sm">
-          <div className="h-1.5 w-1.5 rounded-full bg-[#3B5BFF] animate-ping" />
-          <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] text-zinc-400 uppercase">
+          <div className="h-1.5 w-1.5 rounded-full bg-[#38bdf8] animate-ping" />
+          <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] text-zinc-300 uppercase">
             {statusText}
           </span>
         </div>
@@ -271,7 +257,7 @@ export const Loader = ({ onFinish }) => {
         <div className="w-full h-1 sm:h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
           <div
             ref={progressLineRef}
-            className="h-full bg-gradient-to-r from-[#3B5BFF] via-[#748DFF] to-[#3B5BFF] rounded-full transition-all duration-150 ease-out shadow-[0_0_12px_#3B5BFF]"
+            className="h-full bg-gradient-to-r from-[#0ea5e9] via-[#5eead4] to-[#38bdf8] rounded-full transition-all duration-150 ease-out shadow-[0_0_12px_#38bdf8]"
             style={{ width: `${progress}%` }}
           />
         </div>

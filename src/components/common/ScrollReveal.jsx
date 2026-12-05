@@ -13,8 +13,8 @@ export const ScrollReveal = ({
   children,
   className = '',
   delay = 0,
-  duration = 750,
-  distance = '24px',
+  duration = 520,
+  distance = '20px',
   direction = 'up', // 'up' | 'down' | 'left' | 'right' | 'none'
   threshold = 0.08,
   as: Component = 'div',
@@ -41,6 +41,7 @@ export const ScrollReveal = ({
       style={{
         opacity: isRevealed ? 1 : 0,
         transform: getTransform(),
+        willChange: isRevealed ? 'auto' : 'transform, opacity',
         transitionProperty: 'opacity, transform',
         transitionDuration: `${duration}ms`,
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
