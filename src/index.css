@@ -31,6 +31,8 @@
 html,
 body {
   font-family: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #07222a;
+  color: #f8fafc;
   /* Smooth native-momentum scroll as fallback if Lenis is not ready yet */
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: none;
@@ -261,9 +263,11 @@ section {
   0% {
     transform: translate3d(-4%, -3%, 0) rotate(-8deg) scale(1);
   }
+
   50% {
     transform: translate3d(4%, 4%, 0) rotate(12deg) scale(1.06);
   }
+
   100% {
     transform: translate3d(-2%, 3%, 0) rotate(-4deg) scale(1.02);
   }
@@ -278,6 +282,7 @@ section {
   0% {
     transform: translate3d(0, -100%, 0);
   }
+
   100% {
     transform: translate3d(0, 100%, 0);
   }
@@ -287,6 +292,7 @@ section {
   0% {
     transform: translate3d(0, 100%, 0);
   }
+
   100% {
     transform: translate3d(0, -100%, 0);
   }
@@ -309,6 +315,7 @@ section {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
@@ -322,6 +329,7 @@ section {
 
 /* On reduced-motion devices, skip all transitions entirely */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -332,17 +340,13 @@ section {
   }
 }
 
-/* Mobile: shorter, snappier transitions to feel native */
+/* Mobile: clean scrollbar hiding without expensive universal attribute selectors */
 @media (max-width: 767px) {
-  /* Tighten all scroll-reveal transitions on small screens */
-  [style*="transition-duration"] {
-    transition-duration: 450ms !important;
-  }
-
   /* Hide scrollbar on mobile – cleaner look */
   ::-webkit-scrollbar {
     display: none;
   }
+
   * {
     scrollbar-width: none;
   }
