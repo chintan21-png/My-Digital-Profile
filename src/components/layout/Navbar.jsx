@@ -20,9 +20,11 @@ export function Navbar({ theme, onToggleTheme }) {
     return () => window.removeEventListener('scroll', updateScrollState);
   }, []);
 
-  const handleAnchorClick = (e, href) => {
+  const handleSectionScroll = (href) => {
     if (!href?.startsWith('#')) return;
-    e.preventDefault();
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     if (href === '#top') {
       if (window.__lenis) {
         window.__lenis.scrollTo(0, { duration: 1.0 });
@@ -50,9 +52,9 @@ export function Navbar({ theme, onToggleTheme }) {
           <div />
         </div>
 
-        <a
-          href="#top"
-          onClick={(e) => handleAnchorClick(e, '#top')}
+        <button
+          type="button"
+          onClick={() => handleSectionScroll('#top')}
           className="brand-logo-link"
           aria-label={`${SITE_CONFIG.brand.name} — Back to top`}
         >
@@ -63,18 +65,18 @@ export function Navbar({ theme, onToggleTheme }) {
             width="160"
             height="46"
           />
-        </a>
+        </button>
 
         <div className="nav-links" role="navigation" aria-label="Section links">
           {SITE_CONFIG.header.navLinks.map((link) => (
-            <a
+            <button
               key={link.href}
-              href={link.href}
-              onClick={(e) => handleAnchorClick(e, link.href)}
+              type="button"
+              onClick={() => handleSectionScroll(link.href)}
               className="nav-item-link"
             >
               {link.label}
-            </a>
+            </button>
           ))}
         </div>
 
@@ -132,13 +134,13 @@ export function Navbar({ theme, onToggleTheme }) {
             </span>
           </button>
 
-          <a
-            href={SITE_CONFIG.header.ctaHref}
-            onClick={(e) => handleAnchorClick(e, SITE_CONFIG.header.ctaHref)}
+          <button
+            type="button"
+            onClick={() => handleSectionScroll(SITE_CONFIG.header.ctaHref)}
             className="contact-trigger"
           >
             {SITE_CONFIG.header.ctaLabel}
-          </a>
+          </button>
         </div>
       </nav>
     </header>

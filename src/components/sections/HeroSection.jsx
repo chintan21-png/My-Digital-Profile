@@ -42,9 +42,11 @@ export function HeroSection({ reducedMotion }) {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const handleCtaClick = (e) => {
-    if (!primaryCtaHref.startsWith('#')) return;
-    e.preventDefault();
+  const handleCtaClick = () => {
+    if (!primaryCtaHref?.startsWith('#')) return;
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     const target = document.querySelector(primaryCtaHref);
     if (!target) return;
     if (window.__lenis) {
@@ -79,30 +81,15 @@ export function HeroSection({ reducedMotion }) {
         </p>
 
         <div className="hero-cta-row" data-hero-reveal>
-          <a
-            href={primaryCtaHref}
+          <button
+            type="button"
             onClick={handleCtaClick}
             id="explore-work-btn"
             data-testid="hero-view-work"
             className="primary-btn"
           >
-            <span>{primaryCtaLabel}</span>
-            <svg
-              className="primary-btn-arrow"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <polyline points="19 12 12 19 5 12" />
-            </svg>
-          </a>
+            {primaryCtaLabel}
+          </button>
 
           <a
             href={resumeUrl}

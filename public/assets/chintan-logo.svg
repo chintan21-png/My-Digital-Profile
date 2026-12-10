@@ -84,6 +84,6 @@
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <!-- Emerald terminal dot -->
-  <circle cx="586" cy="122" r="8" fill="#00E065" />
+  <!-- Red terminal dot -->
+  <circle cx="586" cy="122" r="8" fill="#EF2B2D" />
 </svg>

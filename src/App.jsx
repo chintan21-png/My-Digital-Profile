@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { SmoothScroll } from './components/common/SmoothScroll';
+import { InitialLoader } from './components/common/InitialLoader';
 import { Navbar } from './components/layout/Navbar';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
@@ -23,6 +24,11 @@ function getInitialTheme() {
 export function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
+  const [showLoader, setShowLoader] = useState(true);
+
+  const handleLoaderComplete = useCallback(() => {
+    setShowLoader(false);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -45,16 +51,41 @@ export function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (!rawHash) return;
+    const target = rawHash.length > 1 ? document.querySelector(rawHash) : null;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (target) {
+      requestAnimationFrame(() => {
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { duration: 1.0 });
+        } else {
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+    }
+  }, [reducedMotion]);
+
+  const handleSkipToMain = useCallback(() => {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  }, [reducedMotion]);
+
   return (
     <SmoothScroll reducedMotion={reducedMotion}>
-      <a href="#main-content" className="skip-link">
+      {showLoader && <InitialLoader reducedMotion={reducedMotion} onComplete={handleLoaderComplete} />}
+
+      <button type="button" onClick={handleSkipToMain} className="skip-link">
         Skip to main content
-      </a>
+      </button>
 
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
       <div className="main-wrapper">
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <HeroSection reducedMotion={reducedMotion} />
           <AboutSection />
           <WorkSection reducedMotion={reducedMotion} />
