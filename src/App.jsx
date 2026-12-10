@@ -1,76 +1,103 @@
-import { useState, lazy, Suspense } from 'react';
-import { Navbar } from './components/layout/Navbar';
+import { useState, useEffect, useCallback } from 'react';
 import { SmoothScroll } from './components/common/SmoothScroll';
-import { Loader } from './components/common/Loader';
+import { InitialLoader } from './components/common/InitialLoader';
+import { Navbar } from './components/layout/Navbar';
+import { HeroSection } from './components/sections/HeroSection';
+import { AboutSection } from './components/sections/AboutSection';
+import { WorkSection } from './components/sections/WorkSection';
+import { ExperienceSection } from './components/sections/ExperienceSection';
+import { ProcessSection } from './components/sections/ProcessSection';
+import { SkillsSection } from './components/sections/SkillsSection';
+import { NarrativeSection } from './components/sections/NarrativeSection';
+import { FooterSection } from './components/sections/FooterSection';
+import { SITE_CONFIG } from './config/siteConfig';
+import { prefersReducedMotion } from './utils/deviceTier';
 
-// Lazy loading content sections for performance optimization & code-splitting
-const Hero = lazy(() => import('./components/sections/Hero'));
-const Work = lazy(() => import('./components/sections/Work'));
-const About = lazy(() => import('./components/sections/About'));
-const Experience = lazy(() => import('./components/sections/Experience'));
-const Skills = lazy(() => import('./components/sections/Skills'));
-const Contact = lazy(() => import('./components/sections/Contact'));
-const Footer = lazy(() => import('./components/layout/Footer/Footer'));
+function getInitialTheme() {
+  if (typeof document !== 'undefined') {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+  }
+  return SITE_CONFIG.brand.defaultTheme;
+}
 
-// Section Loading Skeleton Fallback
-const SectionSkeleton = () => (
-  <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16 lg:py-20 animate-pulse">
-    <div className="h-4 w-28 rounded-full bg-neutral-200 mb-4"></div>
-    <div className="h-8 w-64 rounded-xl bg-neutral-200 mb-8"></div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="h-56 rounded-3xl bg-neutral-100"></div>
-      <div className="h-56 rounded-3xl bg-neutral-100"></div>
-      <div className="h-56 rounded-3xl bg-neutral-100"></div>
-    </div>
-  </div>
-);
+export function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
+  const [showLoader, setShowLoader] = useState(true);
 
-const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const handleLoaderComplete = useCallback(() => {
+    setShowLoader(false);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('portfolio_theme', theme);
+    } catch {
+      // Ignore storage failures
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const mql = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mql) return undefined;
+    const onChange = (e) => setReducedMotion(e.matches);
+    mql.addEventListener?.('change', onChange);
+    return () => mql.removeEventListener?.('change', onChange);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (!rawHash) return;
+    const target = rawHash.length > 1 ? document.querySelector(rawHash) : null;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (target) {
+      requestAnimationFrame(() => {
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { duration: 1.0 });
+        } else {
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+    }
+  }, [reducedMotion]);
+
+  const handleSkipToMain = useCallback(() => {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  }, [reducedMotion]);
 
   return (
-    <>
-      {isLoading && <Loader onFinish={() => setIsLoading(false)} />}
-      <SmoothScroll>
-        <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 selection:bg-[#3B5BFF]/15 selection:text-[#3B5BFF] flex flex-col font-cabinet">
-          {/* High-performance Navbar combining React Bits & Emergent Themes */}
-          <Navbar />
+    <SmoothScroll reducedMotion={reducedMotion}>
+      {showLoader && <InitialLoader reducedMotion={reducedMotion} onComplete={handleLoaderComplete} />}
 
-          {/* Main Content Sections with Lazy Loading & Suspense */}
-          <main className="flex-1">
-            <Suspense fallback={<SectionSkeleton />}>
-              <Hero />
-            </Suspense>
+      <button type="button" onClick={handleSkipToMain} className="skip-link">
+        Skip to main content
+      </button>
 
-            <Suspense fallback={<SectionSkeleton />}>
-              <Work />
-            </Suspense>
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-            <Suspense fallback={<SectionSkeleton />}>
-              <About />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton />}>
-              <Experience />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton />}>
-              <Skills />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton />}>
-              <Contact />
-            </Suspense>
-          </main>
-
-          {/* Footer */}
-          <Suspense fallback={<div className="h-24 bg-neutral-50" />}>
-            <Footer />
-          </Suspense>
-        </div>
-      </SmoothScroll>
-    </>
+      <div className="main-wrapper">
+        <main id="main-content" tabIndex={-1}>
+          <HeroSection reducedMotion={reducedMotion} />
+          <AboutSection />
+          <WorkSection reducedMotion={reducedMotion} />
+          <ExperienceSection />
+          <ProcessSection reducedMotion={reducedMotion} />
+          <SkillsSection />
+          <NarrativeSection reducedMotion={reducedMotion} />
+        </main>
+        <FooterSection reducedMotion={reducedMotion} />
+      </div>
+    </SmoothScroll>
   );
-};
+}
 
 export default App;

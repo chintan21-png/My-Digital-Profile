@@ -15,7 +15,6 @@ import {
 } from 'react-icons/fi';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
 import { ScrollReveal } from '../common/ScrollReveal';
-import Lightfall from '../ui/Lightfall';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 export const Contact = () => {
@@ -108,46 +107,32 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="pt-14 pb-4 sm:pt-16 sm:pb-6 lg:pt-20 lg:pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto [contain:layout_style]">
+    <section id="contact" className="pt-16 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto [contain:layout_style]">
       <ScrollReveal
         direction="up"
         distance={isMobile ? '18px' : '32px'}
         duration={isMobile ? 500 : 800}
       >
-        <div className="relative overflow-hidden rounded-3xl border border-neutral-800/80 bg-neutral-950 p-8 sm:p-14 lg:p-20 shadow-xl md:shadow-2xl flex flex-col items-center text-center [contain:layout_paint]">
-          {/* Lightfall WebGL background effect — active on both mobile & desktop */}
-          <div className="absolute inset-0 z-0 pointer-events-none">
-            <Lightfall
-              colors={['#ffffff']}
-              backgroundColor="#3b82f6"
-              speed={isMobile ? 0.28 : 0.3}
-              streakCount={2}
-              streakWidth={0.8}
-              streakLength={1}
-              twinkle={0.3}
-              backgroundGlow={isMobile ? 0.14 : 0.1}
-              headGlow={0.6}
-              bloom={isMobile ? 0.28 : 0.35}
-              dpr={isMobile ? 1 : undefined}
-              mouseInteraction
-              holdToWarp
-              intro
-              paused={isModalOpen}
-            />
-          </div>
-
-          {/* Subtle radial overlay to enhance contrast and depth */}
-          <div className="pointer-events-none absolute inset-0 z-[1] bg-radial from-transparent via-neutral-950/10 to-neutral-950/55 md:via-neutral-950/20 md:to-neutral-950/70" />
+        <div className="relative overflow-hidden rounded-3xl border border-cyan-300/20 bg-[#05171e]/88 p-8 sm:p-14 lg:p-20 shadow-2xl flex flex-col items-center text-center [contain:layout_paint]">
+          {/* Subtle atmospheric radial glow over the 3D vertical light curtain */}
+          <div
+            className="pointer-events-none absolute inset-0 z-0"
+            aria-hidden="true"
+            style={{
+              background:
+                'radial-gradient(ellipse 75% 65% at 50% 25%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.08) 52%, transparent 82%)',
+            }}
+          />
 
           {/* Foreground content - Minimalist Landing UI */}
           <div className="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-950/80 md:bg-blue-500/10 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-400 md:backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-cyan-400/30 bg-cyan-400/10 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
               Initiate Conversation
             </span>
             <h2 className="mt-4 font-cabinet text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-xl">
               Let’s build something extraordinary together.
             </h2>
-            <p className="mt-4 text-base text-neutral-300 font-cabinet max-w-md">
+            <p className="mt-4 text-base text-slate-300 font-cabinet max-w-md">
               {contact.availability}
             </p>
 
@@ -156,7 +141,7 @@ export const Contact = () => {
               <button
                 type="button"
                 onClick={handleOpenModal}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#3B5BFF] px-8 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-lg shadow-blue-500/25 transition-colors duration-200 md:transition-all hover:bg-white hover:text-neutral-950 hover:shadow-xl active:scale-95 cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-cyan-400 px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:bg-white hover:shadow-xl active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
               >
                 <FiMail className="h-4 w-4" />
                 <span>Send an Email</span>
@@ -167,7 +152,7 @@ export const Contact = () => {
                 href="https://github.com/chintan21-png"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-900/90 md:bg-neutral-900/70 md:backdrop-blur-md px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-200 transition-colors duration-200 md:transition-all hover:border-neutral-400 hover:bg-neutral-800 hover:text-white active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white/90 transition-all duration-200 hover:border-cyan-300/50 hover:bg-white/15 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 <span>GitHub Profile</span>
                 <FiArrowUpRight className="h-4 w-4" />
@@ -175,8 +160,8 @@ export const Contact = () => {
             </div>
 
             {/* Location info */}
-            <div className="mt-8 flex items-center gap-2 text-xs font-mono text-neutral-400">
-              <FiMapPin className="h-3.5 w-3.5 text-blue-400" />
+            <div className="mt-8 flex items-center gap-2 text-xs font-mono text-slate-300/80">
+              <FiMapPin className="h-3.5 w-3.5 text-cyan-300" />
               <span>{contact.location}</span>
             </div>
           </div>

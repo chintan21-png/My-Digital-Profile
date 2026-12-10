@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" fill="none" role="img" aria-label="Chintan Nakum wordmark">
+  <title>Chintan</title>
+  <!-- Sweeping cursive C -->
+  <path
+    d="M 152 46
+       C 162 28, 152 14, 128 14
+       C 94 14, 52 46, 32 88
+       C 14 126, 28 158, 70 158
+       C 108 158, 146 134, 174 106"
+    stroke="#00E065"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Cursive h -->
+  <path
+    d="M 184 114
+       C 206 88, 232 42, 240 24
+       C 226 52, 206 98, 198 124
+       C 212 96, 234 86, 246 92
+       C 256 98, 246 122, 256 126
+       C 266 130, 280 112, 290 96"
+    stroke="#00E065"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- i + dot -->
+  <path
+    d="M 290 96 L 282 126 C 288 128, 300 114, 314 96"
+    stroke="#00E065"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="298" cy="70" r="6" fill="#00E065" />
+  <!-- n -->
+  <path
+    d="M 314 96
+       L 304 126
+       M 308 106
+       C 318 90, 336 86, 344 94
+       C 350 100, 342 122, 352 126
+       C 362 128, 376 112, 390 88"
+    stroke="#00E065"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- t + crossbar -->
+  <path
+    d="M 402 48
+       L 382 118
+       C 380 128, 392 130, 408 118
+       M 378 82 L 414 78"
+    stroke="#00E065"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- a -->
+  <path
+    d="M 454 96
+       C 444 86, 424 92, 416 108
+       C 408 124, 422 132, 438 122
+       C 448 116, 456 102, 458 92
+       C 454 108, 454 124, 464 126
+       C 474 128, 486 112, 496 96"
+    stroke="#00E065"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- n -->
+  <path
+    d="M 496 96
+       L 486 126
+       M 490 106
+       C 500 90, 518 86, 526 94
+       C 532 100, 526 120, 536 126
+       C 546 130, 560 116, 568 104"
+    stroke="#00E065"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Red terminal dot -->
+  <circle cx="586" cy="122" r="8" fill="#EF2B2D" />
+</svg>

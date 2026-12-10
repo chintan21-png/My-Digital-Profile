@@ -4,35 +4,27 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import 'lenis/dist/lenis.css';
 
-/**
- * Synchronization bridge between Lenis and GSAP ScrollTrigger
- * Driven by GSAP's RAF ticker for zero-latency, stutter-free scroll animations.
- */
 function LenisGsapSync() {
   const lenis = useLenis();
 
   useEffect(() => {
-    if (!lenis) return;
+    if (!lenis) return undefined;
 
-    // Ensure ScrollTrigger is registered
     gsap.registerPlugin(ScrollTrigger);
+    gsap.ticker.lagSmoothing(0);
 
-    // Synchronize Lenis scroll updates with GSAP ScrollTrigger
     const handleScroll = () => {
       ScrollTrigger.update();
     };
     lenis.on('scroll', handleScroll);
 
-    // Drive Lenis RAF loop through GSAP's ticker
     const handleTicker = (time) => {
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(handleTicker);
 
-    // Expose lenis instance globally for helper access
     window.__lenis = lenis;
 
-    // Refresh dimensions once fonts finish loading to prevent layout shift miscalculations
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         lenis.resize();
@@ -53,28 +45,26 @@ function LenisGsapSync() {
 }
 
 /**
- * SmoothScroll component wrapping the application with Lenis smooth scrolling.
+ * Smooth-scroll provider synchronizing Lenis momentum with GSAP ScrollTrigger.
+ * Automatically falls back to native instant scroll when reduced motion is enabled.
  */
-export const SmoothScroll = ({ children }) => {
+export function SmoothScroll({ children, reducedMotion }) {
+  if (reducedMotion) {
+    return <>{children}</>;
+  }
+
   return (
     <ReactLenis
       root
       options={{
         lerp: 0.1,
-        duration: 1.2,
         smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.2,
+        syncTouch: false,
         autoRaf: false,
-        anchors: {
-          offset: -90,
-        },
       }}
     >
       <LenisGsapSync />
       {children}
     </ReactLenis>
   );
-};
-
-export default SmoothScroll;
+}

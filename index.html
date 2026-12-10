@@ -1,97 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/chintan-favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Chintan Nakum — Full-Stack Developer crafting scalable, intuitive web experiences. React, Node.js, and modern web technologies." />
+  <meta name="description"
+    content="Chintan Nakum — Full-Stack Developer crafting responsive, scalable web applications using React, TypeScript, Node.js, Express.js, MongoDB, and PostgreSQL." />
   <title>Chintan Nakum — Full-Stack Developer</title>
 
-  <!-- DNS-prefetch & preconnect for all font origins -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Primary font: Cabinet Grotesk — loaded with display=swap for fast paint -->
-  <link rel="preload" as="style"
-    href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap"
-    onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript>
-    <link rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" />
-  </noscript>
-
-  <!-- Secondary / accent fonts — non-render-blocking, deferred -->
-  <link rel="preload" as="style"
-    href="https://api.fontshare.com/v2/css?f[]=sora@400,500,700&f[]=clash-grotesk@400,500,600,700&f[]=space-grotesk@400,500,700&f[]=panchang@400,700&display=swap"
-    onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript>
-    <link rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=sora@400,500,700&f[]=clash-grotesk@400,500,600,700&f[]=space-grotesk@400,500,700&f[]=panchang@400,700&display=swap" />
-  </noscript>
-
-  <!-- Google Fonts: JetBrains Mono, Instrument Serif, Syncopate, Roboto Condensed -->
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&family=Syncopate:wght@400;700&family=Roboto+Condensed:wght@400;700&display=swap"
-    onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript>
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&family=Syncopate:wght@400;700&family=Roboto+Condensed:wght@400;700&display=swap" />
-  </noscript>
-
-  <!-- Force font-display:swap for all loaded fonts to prevent invisible text -->
-  <style>
-    @font-face { font-family: 'Cabinet Grotesk'; font-display: swap; }
-    @font-face { font-family: 'JetBrains Mono';  font-display: swap; }
-    @font-face { font-family: 'Sora';             font-display: swap; }
-    @font-face { font-family: 'Instrument Serif'; font-display: swap; }
-  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio_theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 </head>
 
-<body class="bg-[#FAFAFA] text-neutral-900 antialiased selection:bg-[#3B5BFF]/15 selection:text-[#3B5BFF]">
-  <div id="root">
-    <!-- Instant HTML Preloader (active while browser downloads bundles) -->
-    <div
-      style="position:fixed;inset:0;background:#0B0C12;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
-        <div
-          style="width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#3B5BFF;font-weight:800;font-size:20px;box-shadow:0 0 25px rgba(59,91,255,0.2);">
-          &lt;/&gt;
-        </div>
-        <div style="text-align:center;">
-          <div style="font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#ffffff;">Chintan
-            Nakum</div>
-          <div style="font-size:11px;color:#888;letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Digital
-            Portfolio · Launching</div>
-        </div>
-        <div
-          style="width:160px;height:2px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;position:relative;margin-top:8px;">
-          <div
-            style="width:40%;height:100%;background:#3B5BFF;border-radius:999px;position:absolute;box-shadow:0 0 10px #3B5BFF;animation:initLaunch 1.2s infinite ease-in-out;">
-          </div>
-        </div>
-      </div>
-      <style>
-        @keyframes initLaunch {
-          0% {
-            left: -40%;
-            width: 35%;
-          }
-
-          50% {
-            left: 35%;
-            width: 45%;
-          }
-
-          100% {
-            left: 100%;
-            width: 35%;
-          }
-        }
-      </style>
-    </div>
-  </div>
+<body>
+  <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

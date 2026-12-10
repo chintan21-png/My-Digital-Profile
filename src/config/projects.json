@@ -1,0 +1,56 @@
+{
+  "eyebrow": "Selected Projects",
+  "headingPrefix": "Crafted with",
+  "headingAccent": "intention.",
+  "subtext": "Full-stack web applications, dynamic e-commerce storefronts, and backend REST architectures built with modern technologies.",
+  "items": [
+    {
+      "id": "work-1",
+      "index": "01",
+      "assetId": "project-01-bizconnect",
+      "category": "Front-end / E-Commerce",
+      "title": "Bizconnect E-Commerce Platform",
+      "year": "2026",
+      "tags": ["React", "TanStack Query", "Tailwind CSS", "Axios", "REST APIs", "Framer Motion"],
+      "description": "Developed a dynamic e-commerce storefront template with reusable UI components, API-driven product management, and seamless shopping experiences. Integrated TanStack Query for efficient server-state management, caching, and optimized API interactions.",
+      "url": "https://bizconnect.in/",
+      "ctaLabel": "Visit Live",
+      "overlayLabel": "Visit Live Project",
+      "mediaType": "bizconnect-preview",
+      "mediaAlt": "Bizconnect E-Commerce Platform interactive architecture preview",
+      "reverse": false
+    },
+    {
+      "id": "work-2",
+      "index": "02",
+      "assetId": "project-02-taskfyer",
+      "category": "Full Stack / MERN",
+      "title": "Taskfyer — Task Management System",
+      "year": "2025",
+      "tags": ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS"],
+      "description": "Developed a full-stack task management system with authentication, real-time updates, and admin reporting tools for tracking employees and task assignments efficiently.",
+      "url": "https://github.com/chintan21-png/task-manager-app",
+      "ctaLabel": "View Repo",
+      "overlayLabel": "View Repository",
+      "mediaType": "taskfyer-preview",
+      "mediaAlt": "Taskfyer MERN task management interactive board preview",
+      "reverse": true
+    },
+    {
+      "id": "work-3",
+      "index": "03",
+      "assetId": "project-03-premierzone",
+      "category": "Backend / REST API",
+      "title": "Premier Zone — Backend Project",
+      "year": "2025",
+      "tags": ["Java", "Spring Boot", "PostgreSQL", "REST APIs", "CSV Processing"],
+      "description": "Developed a backend application for managing and retrieving Premier League player statistics using Spring Boot and PostgreSQL. Implemented CSV-based data import and RESTful APIs to efficiently store, retrieve, and organize player information.",
+      "url": "https://github.com/chintan21-png/premier_zone",
+      "ctaLabel": "View Repo",
+      "overlayLabel": "View Repository",
+      "mediaType": "premier-preview",
+      "mediaAlt": "Premier Zone Spring Boot and PostgreSQL REST API particle visualization",
+      "reverse": false
+    }
+  ]
+}
