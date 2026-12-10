@@ -1,49 +1,37 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
-import { Navbar } from './components/layout/Navbar';
+import { useState, useEffect, useCallback } from 'react';
 import { SmoothScroll } from './components/common/SmoothScroll';
-import { Loader } from './components/common/Loader';
-import { Hero } from './components/sections/Hero';
-import { CinematicFallbackBackdrop } from './components/scene/CinematicFallbackBackdrop';
-import { CinematicHud } from './components/scene/CinematicHud';
-import { isWebGLAvailable, prefersReducedMotion } from './utils/deviceTier';
+import { Navbar } from './components/layout/Navbar';
+import { HeroSection } from './components/sections/HeroSection';
+import { AboutSection } from './components/sections/AboutSection';
+import { WorkSection } from './components/sections/WorkSection';
+import { ExperienceSection } from './components/sections/ExperienceSection';
+import { ProcessSection } from './components/sections/ProcessSection';
+import { SkillsSection } from './components/sections/SkillsSection';
+import { NarrativeSection } from './components/sections/NarrativeSection';
+import { FooterSection } from './components/sections/FooterSection';
+import { SITE_CONFIG } from './config/siteConfig';
+import { prefersReducedMotion } from './utils/deviceTier';
 
-// Lazy-load the WebGL 3D world so initial HTML & Hero text paint without blocking on Three.js
-const CinematicWorldCanvas = lazy(() =>
-  import('./components/scene/CinematicWorldCanvas')
-);
+function getInitialTheme() {
+  if (typeof document !== 'undefined') {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+  }
+  return SITE_CONFIG.brand.defaultTheme;
+}
 
-// Lazy-loading lower content sections for code-splitting with height-preserving skeletons
-const Work = lazy(() => import('./components/sections/Work'));
-const About = lazy(() => import('./components/sections/About'));
-const Experience = lazy(() => import('./components/sections/Experience'));
-const Skills = lazy(() => import('./components/sections/Skills'));
-const Contact = lazy(() => import('./components/sections/Contact'));
-const Footer = lazy(() => import('./components/layout/Footer/Footer'));
+export function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
 
-// Section Loading Skeleton Fallback preserving document height for reload-at-progress
-const SectionSkeleton = ({ minHeight = 'min-h-[680px]' }) => (
-  <div className={`mx-auto max-w-7xl px-4 py-14 sm:py-16 lg:py-20 ${minHeight} animate-pulse`}>
-    <div className="h-4 w-28 rounded-full bg-white/15 mb-4" />
-    <div className="h-8 w-64 rounded-xl bg-white/15 mb-8" />
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="h-56 rounded-3xl bg-white/10" />
-      <div className="h-56 rounded-3xl bg-white/10" />
-      <div className="h-56 rounded-3xl bg-white/10" />
-    </div>
-  </div>
-);
-
-const App = () => {
-  const [isLoading, setIsLoading] = useState(() => {
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
     try {
-      return !sessionStorage.getItem('cn_intro_seen');
+      localStorage.setItem('portfolio_theme', theme);
     } catch {
-      return true;
+      // Ignore storage failures
     }
-  });
-  const [webglReady, setWebglReady] = useState(false);
-  const [webglSupported] = useState(() => isWebGLAvailable());
-  const [reducedMotion, setReducedMotion] = useState(() => prefersReducedMotion());
+  }, [theme]);
 
   useEffect(() => {
     const mql = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -53,73 +41,32 @@ const App = () => {
     return () => mql.removeEventListener?.('change', onChange);
   }, []);
 
-  const handleCanvasReady = useCallback((ok) => {
-    setWebglReady(Boolean(ok));
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   return (
-    <>
-      {isLoading && <Loader onFinish={() => setIsLoading(false)} />}
-      <SmoothScroll>
-        <div className="relative min-h-screen text-white selection:bg-cyan-400/25 selection:text-cyan-100 flex flex-col font-cabinet">
-          {/* Skip link for keyboard navigation */}
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-slate-950 focus:shadow-lg"
-          >
-            Skip to main content
-          </a>
+    <SmoothScroll reducedMotion={reducedMotion}>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-          {/* Fixed full-screen 3D World + Non-WebGL CSS fallback */}
-          {webglSupported && (
-            <Suspense fallback={null}>
-              <CinematicWorldCanvas onReady={handleCanvasReady} />
-            </Suspense>
-          )}
-          <CinematicFallbackBackdrop
-            webglActive={webglSupported && webglReady}
-            reducedMotion={reducedMotion}
-          />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-          {/* Top Floating Adaptive Navbar */}
-          <Navbar />
-
-          {/* Main Content Sections layered seamlessly over the 3D scroll world */}
-          <main id="main-content" className="relative z-10 flex-1">
-            <Hero />
-
-            <Suspense fallback={<SectionSkeleton minHeight="min-h-[720px]" />}>
-              <Work />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton minHeight="min-h-[840px]" />}>
-              <About />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton minHeight="min-h-[700px]" />}>
-              <Experience />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton minHeight="min-h-[540px]" />}>
-              <Skills />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton minHeight="min-h-[440px]" />}>
-              <Contact />
-            </Suspense>
-          </main>
-
-          {/* Footer */}
-          <Suspense fallback={<div className="relative z-10 h-24 bg-[#05151b]/70" />}>
-            <Footer />
-          </Suspense>
-
-          {/* Minimal Scroll-Progress Dial & Chapter HUD */}
-          <CinematicHud />
-        </div>
-      </SmoothScroll>
-    </>
+      <div className="main-wrapper">
+        <main id="main-content">
+          <HeroSection reducedMotion={reducedMotion} />
+          <AboutSection />
+          <WorkSection reducedMotion={reducedMotion} />
+          <ExperienceSection />
+          <ProcessSection reducedMotion={reducedMotion} />
+          <SkillsSection />
+          <NarrativeSection reducedMotion={reducedMotion} />
+        </main>
+        <FooterSection reducedMotion={reducedMotion} />
+      </div>
+    </SmoothScroll>
   );
-};
+}
 
 export default App;

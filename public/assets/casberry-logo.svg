@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" fill="none" role="img" aria-label="Casberry handwritten logo mark">
+  <title>Casberry</title>
+  <!-- Sweeping cursive C -->
+  <path
+    d="M 342 104
+       C 365 68, 372 26, 336 16
+       C 292 4, 212 38, 152 102
+       C 82 178, 28 274, 24 348
+       C 20 404, 58 424, 118 416
+       C 188 406, 268 364, 342 308"
+    stroke="#00C848"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Cherry stem & leaf hanging from C hook -->
+  <path
+    d="M 346 112 C 362 136, 366 156, 360 184"
+    stroke="#00B83E"
+    stroke-width="6.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 358 134 C 378 122, 398 128, 404 140 C 388 148, 370 144, 358 134 Z"
+    fill="#00B83E"
+  />
+
+  <!-- Red cherry fruit -->
+  <path
+    d="M 360 184
+       C 348 176, 322 182, 320 206
+       C 318 228, 338 242, 360 241
+       C 382 242, 402 228, 400 206
+       C 398 182, 372 176, 360 184 Z"
+    fill="#FF1700"
+  />
+
+  <!-- Handwritten lowercase "asberry" -->
+  <!-- a -->
+  <path
+    d="M 442 272
+       C 430 256, 400 262, 386 284
+       C 374 304, 388 320, 408 310
+       C 424 302, 438 282, 444 268
+       C 440 288, 438 308, 452 312
+       C 468 316, 492 288, 514 264"
+    stroke="#00C848"
+    stroke-width="14.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- s -->
+  <path
+    d="M 514 264
+       C 526 278, 524 304, 502 314
+       C 488 320, 476 312, 484 302
+       C 496 290, 530 286, 558 266"
+    stroke="#00C848"
+    stroke-width="14.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- b -->
+  <path
+    d="M 558 266
+       C 588 238, 628 192, 636 168
+       C 620 200, 578 266, 558 312
+       C 566 286, 594 266, 616 268
+       C 632 270, 634 294, 612 306
+       C 594 316, 574 306, 578 294
+       C 582 282, 622 288, 650 282"
+    stroke="#00C848"
+    stroke-width="14.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- e -->
+  <path
+    d="M 650 282
+       C 672 282, 694 272, 692 260
+       C 690 250, 668 256, 656 276
+       C 644 296, 658 318, 686 312
+       C 706 308, 722 286, 738 264"
+    stroke="#00C848"
+    stroke-width="14.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- r + r (unmistakable flat-topped cursive r letterforms) -->
+  <path
+    d="M 738 264
+       L 720 312
+       M 736 266
+       L 764 260
+       L 754 310
+       C 764 312, 778 296, 792 264
+       L 774 312
+       M 790 266
+       L 818 260
+       L 808 310
+       C 818 314, 834 312, 848 310"
+    stroke="#00C848"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- y -->
+  <path
+    d="M 848 310
+       C 862 316, 886 294, 902 266
+       C 892 294, 886 314, 902 314
+       C 918 314, 938 286, 948 264
+       C 936 296, 916 346, 892 378
+       C 872 404, 842 402, 828 380"
+    stroke="#00C848"
+    stroke-width="14.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

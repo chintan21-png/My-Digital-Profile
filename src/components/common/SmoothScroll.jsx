@@ -3,34 +3,18 @@ import { ReactLenis, useLenis } from 'lenis/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import 'lenis/dist/lenis.css';
-import {
-  evaluateScroll,
-  initScrollProgressStore,
-  refreshScrollAnchors,
-} from '../../utils/scrollProgressStore';
 
-/**
- * Synchronization bridge between Lenis, GSAP ScrollTrigger, and the 3D scroll world store.
- * Disables GSAP lagSmoothing so Lenis momentum never experiences frame-catchup jumps.
- */
 function LenisGsapSync() {
   const lenis = useLenis();
 
   useEffect(() => {
-    const cleanupStore = initScrollProgressStore();
-    return cleanupStore;
-  }, []);
-
-  useEffect(() => {
-    if (!lenis) return;
+    if (!lenis) return undefined;
 
     gsap.registerPlugin(ScrollTrigger);
     gsap.ticker.lagSmoothing(0);
 
-    // Synchronize Lenis scroll updates with GSAP ScrollTrigger & 3D scene store on the exact same tick
-    const handleScroll = (e) => {
+    const handleScroll = () => {
       ScrollTrigger.update();
-      evaluateScroll(typeof e?.scroll === 'number' ? e.scroll : window.scrollY, false, true);
     };
     lenis.on('scroll', handleScroll);
 
@@ -45,7 +29,6 @@ function LenisGsapSync() {
       document.fonts.ready.then(() => {
         lenis.resize();
         ScrollTrigger.refresh();
-        refreshScrollAnchors();
       });
     }
 
@@ -62,29 +45,26 @@ function LenisGsapSync() {
 }
 
 /**
- * SmoothScroll component wrapping the application with Lenis smooth scrolling.
- * Uses responsive wheel lerp on desktop/laptop and native OS touch momentum on mobile.
+ * Smooth-scroll provider synchronizing Lenis momentum with GSAP ScrollTrigger.
+ * Automatically falls back to native instant scroll when reduced motion is enabled.
  */
-export const SmoothScroll = ({ children }) => {
+export function SmoothScroll({ children, reducedMotion }) {
+  if (reducedMotion) {
+    return <>{children}</>;
+  }
+
   return (
     <ReactLenis
       root
       options={{
-        lerp: 0.14,
+        lerp: 0.1,
         smoothWheel: true,
         syncTouch: false,
-        wheelMultiplier: 0.95,
-        touchMultiplier: 1,
         autoRaf: false,
-        anchors: {
-          offset: -90,
-        },
       }}
     >
       <LenisGsapSync />
       {children}
     </ReactLenis>
   );
-};
-
-export default SmoothScroll;
+}
