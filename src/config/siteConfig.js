@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
     role: 'Full-Stack Developer',
     logoPath: '/assets/chintan-logo.svg',
     logoAlt: 'Chintan Nakum — Full-Stack Developer',
-    defaultTheme: 'dark',
+    defaultTheme: 'light',
     copyright: '© 2026 Chintan Nakum · Full-Stack Developer',
   },
   header: {
